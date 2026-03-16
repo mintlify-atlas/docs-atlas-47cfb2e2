@@ -1,0 +1,51 @@
+{
+  "projectType": "general",
+  "projectName": "Fedora Guide Docs",
+  "projectDescription": "A collection of setup guides and documentation to help new users get started with Fedora Linux, covering initial setup, drivers, multimedia codecs, and virtualization.",
+  "theme": "almond",
+  "primaryColor": "#0B57D0",
+  "lightColor": "#4A90D9",
+  "darkColor": "#002D6E",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Guides",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": ["introduction", "guides/initial-setup"]
+          },
+          {
+            "group": "Hardware",
+            "pages": [
+              "guides/nvidia-drivers",
+              "guides/multimedia-codecs",
+              "guides/firefox-hw-accel"
+            ]
+          },
+          {
+            "group": "Virtualization",
+            "pages": ["guides/virtualization"]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Post-installation Fedora setup guide for general use and gaming",
+    "RPM Fusion repository setup for proprietary software",
+    "Nvidia GPU driver installation (current and legacy)",
+    "Multimedia codec installation for AMD, Nvidia, and Intel GPUs",
+    "Hardware-accelerated video decoding in Firefox on Nvidia",
+    "Virtual machine setup using KVM/QEMU and Virtual Machine Manager",
+    "Flathub integration replacing the default Fedora Flatpak repository",
+    "DNF configuration optimizations for faster package management"
+  ],
+  "publicApiSurface": [
+    "guides/initial-setup — Post-installation setup for Fedora",
+    "guides/nvidia-drivers — Nvidia GPU driver installation",
+    "guides/multimedia-codecs — Multimedia codec installation",
+    "guides/firefox-hw-accel — Firefox hardware-accelerated video decoding",
+    "guides/virtualization — Virtual machine setup with KVM/QEMU"
+  ]
+}
