@@ -1,0 +1,55 @@
+---
+title: "Welcome to Fedora Guide Docs"
+description: "Guides and documentation to help new users get started with Fedora Linux."
+---
+
+Fedora Guide Docs is a community-maintained collection of practical setup guides for new Fedora Linux users. Most information is sourced from the official [Fedora](https://docs.fedoraproject.org/), [RPM Fusion](https://rpmfusion.org/), and related documentation, with personal recommendations included where helpful.
+
+## What you'll find here
+
+<CardGroup cols={2}>
+  <Card title="Initial Setup" icon="sliders" href="/guides/initial-setup">
+    Get your fresh Fedora installation ready for everyday use and gaming. Configure DNF, enable RPM Fusion, and set up Flatpak.
+  </Card>
+  <Card title="Nvidia Drivers" icon="microchip" href="/guides/nvidia-drivers">
+    Install the correct Nvidia GPU drivers for both modern (16xx+) and legacy (10xx and older) cards.
+  </Card>
+  <Card title="Multimedia Codecs" icon="film" href="/guides/multimedia-codecs">
+    Enable full multimedia playback with hardware-accelerated codecs for AMD, Nvidia, and Intel GPUs.
+  </Card>
+  <Card title="Firefox Hardware Acceleration" icon="firefox" href="/guides/firefox-hw-accel">
+    Set up hardware-accelerated video decoding in Firefox for Nvidia GPUs using VA-API.
+  </Card>
+  <Card title="Virtual Machines" icon="server" href="/guides/virtualization">
+    Install and configure KVM/QEMU with Virtual Machine Manager to run virtual machines.
+  </Card>
+</CardGroup>
+
+## Where to start
+
+If you just installed Fedora for the first time, start with the [Initial Setup guide](/guides/initial-setup). It walks you through updating your system, enabling the RPM Fusion repositories, and installing drivers and codecs.
+
+<Note>
+  Read each section fully before running commands — some steps have important caveats (for example, Nvidia driver installation requires waiting before rebooting).
+</Note>
+
+## Recommended order
+
+<Steps>
+  <Step title="Run initial setup">
+    Update your system and enable the RPM Fusion repositories before installing anything else.
+    [Go to Initial Setup →](/guides/initial-setup)
+  </Step>
+  <Step title="Install GPU drivers and codecs">
+    Install the correct drivers and multimedia codecs for your hardware.
+    [Nvidia Drivers →](/guides/nvidia-drivers) · [Multimedia Codecs →](/guides/multimedia-codecs)
+  </Step>
+  <Step title="Optional: Enable Firefox hardware acceleration">
+    If you use Firefox on Nvidia hardware, configure VA-API for hardware-accelerated video.
+    [Go to Firefox HW Accel →](/guides/firefox-hw-accel)
+  </Step>
+  <Step title="Optional: Set up virtual machines">
+    Install KVM/QEMU to run virtual machines on your Fedora system.
+    [Go to Virtualization →](/guides/virtualization)
+  </Step>
+</Steps>

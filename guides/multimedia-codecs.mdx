@@ -1,0 +1,74 @@
+---
+title: "Multimedia Codecs"
+description: "Install multimedia codecs on Fedora Linux for full video and audio playback support, including hardware-accelerated codecs for AMD, Nvidia, and Intel GPUs."
+---
+
+<Note>
+  The RPM Fusion repositories must be enabled on your system before installing any of the codecs below.
+</Note>
+
+## Universal codecs
+
+These steps install general-purpose codecs that improve compatibility across all multimedia applications.
+
+<Steps>
+  <Step title="Swap ffmpeg-free for ffmpeg">
+    Replace the default restricted-free build of ffmpeg with the full version for broader format support:
+
+    ```bash
+    sudo dnf swap ffmpeg-free ffmpeg --allowerasing
+    ```
+  </Step>
+
+  <Step title="Install additional multimedia codecs">
+    Install other proprietary and restricted codecs required by many multimedia applications:
+
+    ```bash
+    sudo dnf update @multimedia --setopt="install_weak_deps=False" --exclude=PackageKit-gstreamer-plugin
+    ```
+  </Step>
+</Steps>
+
+## Hardware-accelerated codecs
+
+Install GPU-specific codecs to enable hardware-accelerated video decoding. Select the tab for your GPU vendor.
+
+<Tabs>
+  <Tab title="AMD">
+    These commands swap the FOSS mesa VA-API drivers with the freeworld (restricted) versions for better codec compatibility.
+
+    Swap the 32-bit driver:
+
+    ```bash
+    sudo dnf swap mesa-va-drivers.i686 mesa-va-drivers-freeworld.i686
+    ```
+
+    Swap the 64-bit driver:
+
+    ```bash
+    sudo dnf swap mesa-va-drivers mesa-va-drivers-freeworld
+    ```
+  </Tab>
+  <Tab title="Nvidia">
+    Installs extra codecs for Nvidia GPUs, including the VA-API compatibility driver for hardware video decoding:
+
+    ```bash
+    sudo dnf install libva-nvidia-driver.{i686,x86_64} libva-utils vdpauinfo nvidia-query-resource-opengl nvidia-texture-tools freeglut-devel libX11-devel libXi-devel libXmu-devel make mesa-libGLU-devel freeimage-devel glfw
+    ```
+  </Tab>
+  <Tab title="Intel">
+    Select the package that matches your processor generation.
+
+    **Skylake and newer, or Intel Arc GPUs:**
+
+    ```bash
+    sudo dnf install libva-intel-driver
+    ```
+
+    **Before Skylake:**
+
+    ```bash
+    sudo dnf install intel-media-driver
+    ```
+  </Tab>
+</Tabs>

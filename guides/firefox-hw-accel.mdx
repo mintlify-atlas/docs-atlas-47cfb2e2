@@ -1,0 +1,47 @@
+---
+title: "Firefox Hardware Acceleration"
+description: "Enable hardware-accelerated video decoding in Firefox on Fedora Linux with Nvidia GPUs using VA-API."
+---
+
+This guide is based on information from the nvidia-vaapi-driver repository.
+
+## Prerequisites
+
+Before proceeding, ensure the following are already installed:
+
+<Columns cols={2}>
+  <Card title="Nvidia GPU drivers" icon="microchip" href="/guides/nvidia-drivers">
+    The Nvidia proprietary drivers must be installed and active.
+  </Card>
+  <Card title="Multimedia codecs" icon="film" href="/guides/multimedia-codecs">
+    The Nvidia VA-API codec package must be installed.
+  </Card>
+</Columns>
+
+## Browser configuration
+
+Open Firefox and navigate to `about:config` in the address bar. Accept the warning if prompted, then set the following preferences:
+
+| Preference key | Value | Status |
+|---|---|---|
+| `media.ffmpeg.vaapi.enabled` | `true` | Required |
+| `media.hardware-video-decoding.force-enabled` | `true` | Required |
+| `media.rdd-ffmpeg.enabled` | `true` | Required |
+| `gfx.x11-egl.force-enabled` | `true` | Required |
+| `media.av1.enabled` | `false` | Optional |
+
+<Note>
+  `media.av1.enabled` = `false` is optional. Only set this if your GPU does not support AV1 hardware decoding. Disabling it forces Firefox to skip AV1 streams.
+</Note>
+
+## Environment variables
+
+In addition to the `about:config` changes, Firefox must be launched with the following environment variables set:
+
+```
+MOZ_DISABLE_RDD_SANDBOX=1 LIBVA_DRIVER_NAME=nvidia
+```
+
+<Tip>
+  On Fedora KDE Plasma, you can set these without editing launch scripts. Right-click Firefox in the application menu, select **Edit application**, and add the variables to the **Environment Variables** field.
+</Tip>

@@ -1,0 +1,101 @@
+---
+title: "Initial Setup"
+description: "Post-installation setup guide to get Fedora ready for everyday use and gaming."
+---
+
+Complete these steps after a fresh Fedora installation. Read each section fully before running any commands — some steps have important caveats.
+
+<Steps>
+  <Step title="Configure DNF (optional)">
+    DNF's default settings are conservative. These options improve download speed and reduce the number of keystrokes needed for confirmations.
+
+    Edit `/etc/dnf/dnf.conf` and add the following options under `[main]`:
+
+    ```ini /etc/dnf/dnf.conf
+    [main]
+    max_parallel_downloads=10
+    defaultyes=True
+    ```
+
+    <Tip>
+      **What these settings do:**
+      - `max_parallel_downloads=10` — allows DNF to download up to 10 packages simultaneously instead of one at a time, significantly speeding up large updates and installs.
+      - `defaultyes=True` — makes pressing Enter on a confirmation prompt behave as "Yes", so you don't need to type `y` every time.
+    </Tip>
+  </Step>
+
+  <Step title="Update your system">
+    <Warning>
+      Update your system before installing any packages. Skipping this step can cause dependency conflicts and may result in installing outdated versions of packages.
+    </Warning>
+
+    ```bash
+    sudo dnf update
+    ```
+
+    Reboot after the update completes, especially if the kernel was updated.
+  </Step>
+
+  <Step title="Install the RPM Fusion repositories">
+    RPM Fusion provides software that Fedora cannot ship by default due to licensing restrictions. This includes Nvidia drivers, multimedia codecs, Steam, Discord, and more. There are two repositories — `free` for open-source software, and `nonfree` for proprietary software.
+
+    ```bash
+    sudo dnf install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
+    ```
+
+    <Note>
+      Both the `free` and `nonfree` repositories are installed in a single command. You need both to follow the rest of the guides on this site.
+    </Note>
+  </Step>
+
+  <Step title="Install GPU drivers">
+    See the dedicated guide for your GPU. If you have multiple GPUs, follow the guide for each one.
+
+    <Columns cols={2}>
+      <Card title="Nvidia drivers" icon="microchip" href="/guides/nvidia-drivers">
+        Install the correct Nvidia GPU drivers for modern (16xx+) and legacy (10xx and older) cards.
+      </Card>
+      <Card title="Multimedia codecs" icon="film" href="/guides/multimedia-codecs">
+        Enable full multimedia playback with hardware-accelerated codecs for AMD, Nvidia, and Intel GPUs.
+      </Card>
+    </Columns>
+  </Step>
+
+  <Step title="Replace Fedora Flatpak with Flathub (optional)">
+    Fedora ships its own Flatpak repository by default, but it does not include everything available on Flathub. Packages from the Fedora Flatpak repository can also have issues that the Flathub versions do not. It is commonly recommended to replace the Fedora repository with Flathub.
+
+    <Warning>
+      If you have already installed Flatpaks from the Fedora repository, reinstall them from Flathub before removing the Fedora remote. Check what you have installed by running `flatpak list`.
+    </Warning>
+
+    **1. Add the Flathub remote:**
+
+    ```bash
+    sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+    ```
+
+    **2. Enable Flathub with no content filter:**
+
+    ```bash
+    flatpak remote-modify --no-filter --enable flathub
+    ```
+
+    **3. Remove the Fedora Flatpak remote:**
+
+    ```bash
+    flatpak remote-delete fedora
+    ```
+  </Step>
+
+  <Step title="Fix occasional slow bootup (optional)">
+    The `NetworkManager-wait-online.service` service is enabled by default in Fedora. It delays the boot process until a network connection is established, and is known to occasionally hang and add significant time to startup.
+
+    <Tip>
+      Only disable this service if you do not have any services that depend on an active network connection at startup. Out of the box, Fedora has no such services.
+    </Tip>
+
+    ```bash
+    sudo systemctl disable NetworkManager-wait-online.service
+    ```
+  </Step>
+</Steps>

@@ -1,0 +1,51 @@
+---
+title: "Nvidia GPU Drivers"
+description: "Install Nvidia GPU drivers on Fedora Linux for both modern (GTX 16xx/RTX) and legacy (GTX 10xx and older) cards."
+---
+
+<Note>
+  The RPM Fusion repositories must be enabled on your system before installing Nvidia drivers.
+</Note>
+
+<Steps>
+  <Step title="Choose your driver version">
+    Select the tab below that matches your GPU generation.
+
+    <Tabs>
+      <Tab title="Modern (GTX 16xx / RTX)">
+        For GTX 16xx series, RTX 20xx, 30xx, 40xx, and newer cards, run:
+
+        ```bash
+        sudo dnf install akmod-nvidia xorg-x11-drv-nvidia-cuda xorg-x11-drv-nvidia-cuda-libs
+        ```
+      </Tab>
+      <Tab title="Legacy (GTX 10xx and older)">
+        <Note>
+          Legacy driver support (580xx branch) is available starting in Fedora 44. It is not yet available in Fedora 43.
+        </Note>
+
+        For GTX 10xx series and older cards, run:
+
+        ```bash
+        sudo dnf install xorg-x11-drv-nvidia-580xx akmod-nvidia-580xx xorg-x11-drv-nvidia-580xx-cuda
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+
+  <Step title="Wait for kernel module build">
+    <Warning>
+      After installation, and after every subsequent system update, you must wait **at least 5 minutes** before rebooting. The kernel modules are built in the background, and rebooting too early will result in a black screen.
+    </Warning>
+
+    Do not reboot until at least 5 minutes have passed after the install command completes.
+  </Step>
+
+  <Step title="Reboot">
+    Once the waiting period has passed, reboot your system to load the new drivers:
+
+    ```bash
+    sudo reboot
+    ```
+  </Step>
+</Steps>
